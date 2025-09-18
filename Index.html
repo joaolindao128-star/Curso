@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NVN CODE - Cursos</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--accent2:#06b6d4;--glass:rgba(255,255,255,0.06);--text:#e6eef8}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--text);background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent), radial-gradient(900px 400px at 90% 90%, rgba(6,182,212,0.06), transparent), var(--bg);display:flex;align-items:center;justify-content:center;padding:32px}
+    .wrap{width:100%;max-width:1100px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(12,18,30,0.6);transform:translateY(-4px);animation:float 4s ease-in-out infinite}
+    .logo .mark svg{filter:drop-shadow(0 6px 18px rgba(124,58,237,0.25))}
+    @keyframes float{0%{transform:translateY(-4px)}50%{transform:translateY(4px)}100%{transform:translateY(-4px)}}
+    h1{font-size:28px;margin:0}
+    p.lead{margin:6px 0 0;color:rgba(230,238,248,0.75)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:24px;border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .intro h2{margin:0 0 8px;font-size:20px}
+    .intro p{margin:0 0 16px;color:rgba(230,238,248,0.8)}
+
+    .features{display:flex;gap:12px;flex-wrap:wrap}
+    .feat{flex:1 1 160px;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .feat h3{margin:0 0 6px;font-size:15px}
+    .pricing{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+
+    /* Pricing cards */
+    .plans{display:flex;flex-direction:column;gap:12px}
+    @media(min-width:880px){.plans{flex-direction:row}}
+    .plan{flex:1;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.04);position:relative;overflow:hidden;transition:transform .28s ease, box-shadow .28s ease}
+    .plan:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .plan .ribbon{position:absolute;top:12px;right:-48px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;padding:6px 72px;transform:rotate(20deg);font-weight:700;box-shadow:0 8px 20px rgba(124,58,237,0.16)}
+    .price{font-size:20px;margin:4px 0 10px;font-weight:700}
+    .plan small{color:rgba(230,238,248,0.7)}
+    .plan ul{padding-left:18px;margin:8px 0}
+
+    .cta{display:flex;gap:10px;margin-top:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;text-decoration:none}
+    .btn-whatsapp{background:linear-gradient(90deg,#25D366,#06b6d4);color:#042024}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+    /* New sections */
+    .section-title{margin-top:36px;margin-bottom:18px;font-size:18px;color:var(--accent)}
+    .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:6px}
+    .testi{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.04)}
+    .testi p{margin:0 0 8px;color:rgba(230,238,248,0.9)}
+    .testi strong{display:block;color:var(--accent2)}
+
+    .faq{margin-top:22px}
+    .faq-item{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;margin-bottom:10px;cursor:pointer}
+    .faq-item h4{margin:0;color:var(--accent)}
+    .faq-item p{margin:8px 0 0;color:rgba(230,238,248,0.78);display:none}
+
+    .countdown{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .countdown .box{background:var(--glass);padding:10px 12px;border-radius:10px;font-weight:800;color:var(--accent2)}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+    .gallery .item{height:110px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.03)}
+
+    /* footer extras */
+    .footer-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+    .footer-links a{color:rgba(230,238,248,0.7);text-decoration:none}
+
+    /* small animations */
+    .fade-in-up{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .fade-in-up.show{opacity:1;transform:translateY(0)}
+
+    /* footer */
+    footer{margin-top:18px;text-align:center;color:rgba(230,238,248,0.6);font-size:13px}
+
+    /* Animated background dots */
+    .bg-dots{position:absolute;inset:0;pointer-events:none;opacity:0.06}
+    .bg-dots svg{width:100%;height:100%}
+
+    /* Floating chips */
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);font-weight:600}
+
+    /* Mobile */
+    @media(max-width:879px){.hero{grid-template-columns:1fr} .logo .mark{width:48px;height:48px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark" aria-hidden>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h7l3 8 3-16 1 8h3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h1>NVN <span style="color:var(--accent)">CODE</span></h1>
+          <p class="lead">Cursos de programação práticos, rápidos e chamativos — comece já!</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="card intro">
+        <h2>Aprenda de verdade — do básico ao avançado</h2>
+        <p>Na NVN CODE você encontra pacotes pensados para resultados rápidos: projetos práticos, suporte por WhatsApp e certificados digitais.</p>
+
+        <div class="features" style="margin-top:18px">
+          <div class="feat">
+            <h3>Projetos práticos</h3>
+            <p>Construa portfolios reais enquanto aprende.</p>
+          </div>
+          <div class="feat">
+            <h3>Acompanhamento</h3>
+            <p>Suporte via WhatsApp para tirar dúvidas.</p>
+          </div>
+          <div class="feat">
+            <h3>Certificado</h3>
+            <p>Receba um certificado digital ao concluir.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <h3 style="margin-top:14px">Pacotes disponíveis</h3>
+          <div class="plans">
+            <div class="plan" data-plan="Básico" data-price="R$2,00">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="chip">Básico</div>
+                  <div class="price">R$2,00 <small>/ acesso único</small></div>
+                </div>
+                <div style="text-align:right">
+                  <small>Perfeito para começar</small>
+                </div>
+              </div>
+              <ul>
+                <li>Introdução a HTML & CSS</li>
+                <li>1 projeto prático</li>
+                <li>Suporte por 3 dias</li>
+              </ul>
+              <div class="cta">
+                <a class="btn btn-whatsapp" data-msg="Estou%20interessado%20no%20pacote%20B%C3%A1sico%20(R%242%2C00)!" href="https://api.whatsapp.com/send?phone=554195747449&text=Estou%20interessado%20no%20pacote%20B%C3%A1sico%20(R%242%2C00)!" target="_blank">WhatsApp</a>
+                <a class="btn btn-ghost" href="#" onclick="showDetails('Básico');return false;">Detalhes</a>
+              </div>
+            </div>
+
+            <div class="plan" data-plan="Intermediário" data-price="R$9,99">
+              <div class="ribbon">Mais pedido</div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="chip">Intermediário</div>
+                  <div class="price">R$9,99 <small>/ mês</small></div>
+                </div>
+                <div style="text-align:right">
+                  <small>Aprenda na prática</small>
+                </div>
+              </div>
+              <ul>
+                <li>HTML, CSS e JavaScript</li>
+                <li>3 projetos + revisão de código</li>
+                <li>Suporte por 30 dias</li>
+              </ul>
+              <div class="cta">
+                <a class="btn btn-whatsapp" data-msg="Olá!%20Quero%20o%20pacote%20Intermedi%C3%A1rio%20(R%249%2C99)." href="https://api.whatsapp.com/send?phone=554195747449&text=Ol%C3%A1!%20Quero%20o%20pacote%20Intermedi%C3%A1rio%20(R%249%2C99)." target="_blank">WhatsApp</a>
+                <a class="btn btn-ghost" href="#" onclick="showDetails('Intermediário');return false;">Detalhes</a>
+              </div>
+            </div>
+
+            <div class="plan" data-plan="Avançado" data-price="R$17,99">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="chip">Avançado</div>
+                  <div class="price">R$17,99 <small>/ mês</small></div>
+                </div>
+                <div style="text-align:right">
+                  <small>Para quem quer dominar</small>
+                </div>
+              </div>
+              <ul>
+                <li>Tudo do Intermediário</li>
+                <li>React + APIs + Deploy</li>
+                <li>Mentoria e revisão limitada</li>
+              </ul>
+              <div class="cta">
+                <a class="btn btn-whatsapp" data-msg="Olá!%20Tenho%20interesse%20no%20pacote%20Avan%C3%A7ado%20(R%2417%2C99)." href="https://api.whatsapp.com/send?phone=554195747449&text=Ol%C3%A1!%20Tenho%20interesse%20no%20pacote%20Avan%C3%A7ado%20(R%2417%2C99)." target="_blank">WhatsApp</a>
+                <a class="btn btn-ghost" href="#" onclick="showDetails('Avançado');return false;">Detalhes</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" style="position:relative">
+        <h3>Inscreva-se agora</h3>
+        <p style="margin-top:6px">Entre em contato rápido pelo WhatsApp. Clique no botão do pacote desejado — abriremos a conversa automaticamente.</p>
+
+        <div style="margin-top:16px;display:grid;gap:10px">
+          <button class="btn btn-whatsapp" id="whats-both">Quero falar no WhatsApp</button>
+          <button class="btn btn-ghost" onclick="document.querySelector('.plans .plan:nth-child(2)').scrollIntoView({behavior:'smooth'})">Ver planos</button>
+        </div>
+
+        <div style="margin-top:18px">
+          <h4 style="margin:0 0 8px">Dúvidas rápidas</h4>
+          <p style="margin:0 0 8px;color:rgba(230,238,248,0.75)">Suporte, pagamento e início imediato — tudo direto no WhatsApp.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <span class="chip">Suporte</span>
+            <span class="chip">Certificado</span>
+            <span class="chip">Projetos</span>
+          </div>
+        </div>
+        <div style="position:absolute;right:16px;bottom:16px;opacity:0.08;font-size:120px;font-weight:900;color:var(--accent)">NVN</div>
+      </aside>
+    </main>
+<h1>ㅤ</h1>
+    <!-- NOVAS SEÇÕES: Depoimentos, FAQ, Contador, Galeria -->
+    <section class="card fade-in-up" id="extras">
+      <h3 class="section-title">Depoimentos</h3>
+      <div class="testimonials" id="testimonials">
+        <div class="testi">
+          <p>“O curso básico me ajudou a entender HTML e brincar com CSS em horas!”</p>
+          <strong>- Lucas M.</strong>
+        </div>
+        <div class="testi">
+          <p>“Com o intermediário finalmente consegui entender JavaScript. Suporte show!”</p>
+          <strong>- Fernanda R.</strong>
+        </div>
+        <div class="testi">
+          <p>“No avançado aprendi React e já subi meu projeto para produção. Recomendo!”</p>
+          <strong>- Rafael C.</strong>
+        </div>
+      </div>
+
+      <h3 class="section-title">Perguntas Frequentes</h3>
+      <div class="faq" id="faq">
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Preciso ter conhecimento prévio?</h4>
+          <p>Nenhum. O pacote Básico começa do zero com exercícios práticos.</p>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Quanto tempo dura cada pacote?</h4>
+          <p>O Básico é acesso único; Intermediário e Avançado funcionam por assinatura mensal.</p>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>O suporte é via WhatsApp mesmo?</h4>
+          <p>Sim — todo suporte é feito pelo WhatsApp para respostas rápidas.</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">Promoção por tempo limitado</h3>
+      <div class="countdown" id="countdown">
+        <div class="box" id="days">00</div>
+        <div class="box" id="hours">00</div>
+        <div class="box" id="minutes">00</div>
+        <div class="box" id="seconds">00</div>
+      </div>
+
+      <h3 class="section-title">Tipo de Projetos</h3>
+      <div class="gallery">
+        <div class="item">Projeto HTML</div>
+        <div class="item">Projeto CSS</div>
+        <div class="item">Projeto JS </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#">Sobre</a>
+        <a href="#">Termos</a>
+        <a href="#">Contato</a>
+        <a href="#">Instagram</a>
+      </div>
+      <small>© NVN CODE — Aprenda, construa e mostre. Feito com ♥</small>
+    </footer>
+
+    <div class="bg-dots" aria-hidden>
+      <svg viewBox="0 0 800 400" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.6"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0.4"/></linearGradient>
+        </defs>
+        <g fill="url(#g1)">
+          <circle cx="50" cy="60" r="6"/>
+          <circle cx="120" cy="140" r="4"/>
+          <circle cx="200" cy="40" r="8"/>
+          <circle cx="720" cy="320" r="10"/>
+          <circle cx="600" cy="80" r="5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Número do WhatsApp fornecido pelo usuário
+    const phone = '55' + '4195747449'; // adaptado para formato internacional sem sinais
+
+    // Abre o WhatsApp com a mensagem já preenchida
+    function openWhatsApp(msg){
+      const text = typeof msg === 'string' ? msg : '';
+      const url = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + encodeURIComponent(text);
+      window.open(url, '_blank');
+    }
+
+    // ligar botões com data-msg (aplica somente a âncoras para evitar conflitos com outros botões)
+    document.querySelectorAll('a.btn-whatsapp').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        e.preventDefault();
+        const raw = btn.getAttribute('data-msg') || '';
+        const decoded = decodeURIComponent(raw);
+        openWhatsApp(decoded);
+      });
+    });
+
+    // botão geral (usar texto normal, não codificado)
+    const whatsBoth = document.getElementById('whats-both');
+    if(whatsBoth){
+      whatsBoth.addEventListener('click', ()=>{
+        openWhatsApp('Olá! Quero saber mais sobre os pacotes da NVN CODE.');
+      });
+    }
+
+    function showDetails(plan){
+      alert('Detalhes do pacote: ' + plan + '\nVerifique no WhatsApp para iniciar a inscrição.');
+    }
+
+    // Pequena animação de entrada para as novas seções
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.plan').forEach((p,i)=>{
+        p.style.opacity = 0;
+        p.style.transform = 'translateY(20px)';
+        setTimeout(()=>{p.style.transition = 'opacity .6s ease, transform .6s ease'; p.style.opacity = 1; p.style.transform = 'translateY(0)';}, 120 * i);
+      });
+
+      // reveal extras
+      setTimeout(()=>{document.querySelector('#extras').classList.add('show'); document.querySelector('#extras').classList.add('fade-in-up');}, 700);
+    });
+
+    // FAQ toggle
+    function toggleFAQ(el){
+      const p = el.querySelector('p');
+      if(!p) return;
+      if(p.style.display === 'block'){
+        p.style.display = 'none';
+      } else {
+        p.style.display = 'block';
+      }
+    }
+
+    // Contador regressivo (3 dias a partir de agora)
+    function startCountdown(daysElementId, hoursElementId, minutesElementId, secondsElementId, daysToAdd=3){
+      const endDate = new Date(); endDate.setDate(endDate.getDate() + daysToAdd);
+      const dEl = document.getElementById(daysElementId);
+      const hEl = document.getElementById(hoursElementId);
+      const mEl = document.getElementById(minutesElementId);
+      const sEl = document.getElementById(secondsElementId);
+
+      function update(){
+        const now = new Date();
+        const diff = endDate - now;
+        if(diff <= 0){ dEl.textContent='00'; hEl.textContent='00'; mEl.textContent='00'; sEl.textContent='00'; clearInterval(timer); return; }
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+        const seconds = Math.floor((diff % (1000*60)) / 1000);
+        dEl.textContent = String(days).padStart(2,'0');
+        hEl.textContent = String(hours).padStart(2,'0');
+        mEl.textContent = String(minutes).padStart(2,'0');
+        sEl.textContent = String(seconds).padStart(2,'0');
+      }
+      update();
+      const timer = setInterval(update,1000);
+    }
+    startCountdown('days','hours','minutes','seconds',3);
+
+    // small intersection observer to animate reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.fade-in-up').forEach(el=>io.observe(el));
+
+  </script>
+</body>
+</html>
